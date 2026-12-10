@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 *.pyo
+*.pyc
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -11,6 +12,10 @@ htmlcov/
 venv/
 env/
 ENV/
+
+.streamlit/
+dist/
+
 
 .ipynb_checkpoints/
 

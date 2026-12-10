@@ -12,8 +12,8 @@ def home_screen():
 
     col1, col2 = st.columns(2, gap="large")
     with col1:
-        st.image("https://i.ibb.co/844D9Lrt/mascot-student.png", width=120)
         st.header("I'm a Student")
+        st.image("https://i.ibb.co/844D9Lrt/mascot-student.png", width=120)
         if st.button(
             "Student Portal",
             type="primary",
@@ -24,8 +24,8 @@ def home_screen():
             st.rerun()
 
     with col2:
-        st.image("https://i.ibb.co/CsmQQV6X/mascot-prof.png", width=145)
         st.header("I'm a Teacher")
+        st.image("https://i.ibb.co/CsmQQV6X/mascot-prof.png", width=145)
         if st.button(
             "Teacher Portal",
             type="primary",
