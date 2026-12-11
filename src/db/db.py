@@ -30,4 +30,4 @@ def teacher_login(username, password):
 
 
 def check_password(curr_pass, db_pass):
-    return bcrypt.checkpw(curr_pass.encode(), db_pass.code())
+    return bcrypt.checkpw(curr_pass.encode(), db_pass.encode())
