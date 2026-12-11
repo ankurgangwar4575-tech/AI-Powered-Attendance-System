@@ -39,7 +39,6 @@ def style_base_layout():
         @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap');
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap'); 
           
-            /*Hide top bar of st*/
             #MainMenu, footer, header{
                 visibility:hidden;
             }
