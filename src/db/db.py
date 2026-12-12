@@ -31,3 +31,8 @@ def teacher_login(username, password):
 
 def check_password(curr_pass, db_pass):
     return bcrypt.checkpw(curr_pass.encode(), db_pass.encode())
+
+
+def get_all_students():
+    response = supabase.table("students").select("*").execute()
+    return response.data
