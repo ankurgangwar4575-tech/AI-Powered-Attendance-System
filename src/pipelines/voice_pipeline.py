@@ -1,24 +1,43 @@
-from resemblyzer import VoiceEncoder, preprocess_wav
 import numpy as np
 import io
-import librosa
 import streamlit as st
+
+try:
+    from resemblyzer import VoiceEncoder, preprocess_wav
+    import librosa
+except ImportError as exc:
+    VoiceEncoder = None
+    preprocess_wav = None
+    librosa = None
+    _VOICE_IMPORT_ERROR = exc
+else:
+    _VOICE_IMPORT_ERROR = None
+
+
+def _require_voice_dependencies():
+    if _VOICE_IMPORT_ERROR is not None:
+        raise RuntimeError(
+            "Voice recognition dependencies are missing. Install the project "
+            "requirements in the same Python environment used to run Streamlit."
+        ) from _VOICE_IMPORT_ERROR
 
 
 @st.cache_resource
 def load_voice_encoder():
+    _require_voice_dependencies()
     return VoiceEncoder()
 
 
 def get_voice_embedding(audio_bytes):
     try:
+        _require_voice_dependencies()
         encoder = load_voice_encoder()
         audio, sr = librosa.load(io.BytesIO(audio_bytes), sr=16000)
         wav = preprocess_wav(audio)
         embedding = encoder.embed_utterance(wav)
         return embedding.tolist()
     except Exception as e:
-        st.error("Voice Recognition Error")
+        st.error(f"Voice recognition is unavailable: {e}")
         return None
 
 
@@ -42,6 +61,7 @@ def identify_speaker(new_embedding, candidates_dict, threshold=0.65):
 
 def process_bulk_audio(audio_bytes, candidates_dict, threshold=0.65):
     try:
+        _require_voice_dependencies()
         encoder = load_voice_encoder()
 
         audio, sr = librosa.load(io.BytesIO(audio_bytes), sr=16000)
@@ -61,5 +81,5 @@ def process_bulk_audio(audio_bytes, candidates_dict, threshold=0.65):
                     identified_result[sId] = score
         return identified_result
     except Exception as e:
-        st.error("Bulk Process Error")
+        st.error(f"Bulk audio processing failed: {e}")
         return {}

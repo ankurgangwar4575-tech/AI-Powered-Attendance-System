@@ -90,4 +90,4 @@ def predict_attendance(class_img_np):
         resemblance_threshold = 0.6
         if best_match_score <= resemblance_threshold:
             detected_students[predicted_id] = True
-    return detected_students, all_students, len(encoding)
+    return detected_students, all_students, len(encodings)
