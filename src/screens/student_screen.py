@@ -12,10 +12,82 @@ from src.pipelines.face_pipeline import (
 )
 from src.db.db import get_all_students, create_student
 from src.pipelines.voice_pipeline import get_voice_embedding
+from src.components.dialog_enroll import enroll_dialog
+from src.db.db import get_student_subjects
+from src.db.db import get_student_attendance, unenroll_student_to_subject
+from src.components.subject_card import subject_card
 
 
 def student_dashboard():
-    st.header("dasboard")
+    student_data = st.session_state.teacher_data
+    col1, col2 = st.columns(2, vertical_alignment="center", gap="xxlarge")
+    student_id = student_data["student_id"]
+    with col1:
+        header_dashboard()
+    with col2:
+        st.subheader(f"""Welcome, {student_data['name']}""")
+        if st.button(
+            "Sign Out",
+            type="secondary",
+            key="loginbackbtn",
+            shortcut="Control+Backspace",
+        ):
+            st.session_state["is_logged_in"] = False
+            del st.session_state.teacher_data
+            st.rerun()
+    st.space()
+
+    col1, col2 = st.columns(2)
+    with col1:
+        st.header("Your Enrolled Subjects")
+    with col2:
+        if st.button("Enroll in Subject", type="primary", width="stretch"):
+            enroll_dialog()
+
+    st.divider()
+    with st.spinner("Loading your enrolled subjects..."):
+        subjects = get_student_subjects(student_id)
+        logs = get_student_attendance(student_id)
+    stats_map = {}
+    for log in logs:
+        sId = log["subject_id"]
+        if sId not in stats_map:
+            stats_map[sId] = {"total": 0, "attended": 0}
+        stats_map[sId]["total"] += 1
+        if log.get("is_present"):
+            stats_map[sId]["attended"] += 1
+
+    cols = st.columns(2)
+    for i, sub_node in enumerate(subjects):
+        sub = sub_node["subjects"]
+        sId = sub["subject_id"]
+
+        stats = stats_map.get(sId, {"total": 0, "attended": 0})
+
+        def unenroll_btn():
+            if st.button(
+                "Unenroll",
+                type="tertiary",
+                width="stretch",
+                icon=":material/delete_forever:",
+            ):
+                unenroll_student_to_subject(student_id, sId)
+                st.toast(f"Unenrolled! from {sub["name"]} Successfully!")
+                st.rerun()
+
+        with cols[i % 2]:
+            subject_card(
+                name=sub["name"],
+                code=sub["subject_code"],
+                section=sub["section"],
+                stats=[
+                    ("🗓️", "Total", stats["total"]),
+                    ("✅", "Attended", stats["attended"]),
+                ],
+                footer_callback=unenroll_btn,
+            )
+
+    footer_dashboard()
 
 
 def student_screen():
