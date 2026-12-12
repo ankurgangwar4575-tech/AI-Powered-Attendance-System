@@ -21,3 +21,6 @@ pillow
 
 # UI Design
 streamlit
+
+librosa
+resemblyzer
