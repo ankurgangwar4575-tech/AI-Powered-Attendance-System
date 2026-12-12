@@ -19,7 +19,7 @@ from src.components.subject_card import subject_card
 
 
 def student_dashboard():
-    student_data = st.session_state.teacher_data
+    student_data = st.session_state.student_data
     col1, col2 = st.columns(2, vertical_alignment="center", gap="xxlarge")
     student_id = student_data["student_id"]
     with col1:
