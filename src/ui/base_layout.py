@@ -22,6 +22,12 @@ def style_base_home():
                 padding: 2.5rem !important;
                 box-shadow: 0 18px 45px rgba(26,35,130,.18) !important;
             }
+            .stApp div[data-testid="stColumn"] h1,
+            .stApp div[data-testid="stColumn"] h2,
+            .stApp div[data-testid="stColumn"] h3 {
+                color: #171717 !important;
+                -webkit-text-fill-color: #171717 !important;
+            }
         </style>     
                 """,
         unsafe_allow_html=True,
@@ -45,6 +51,36 @@ def style_base_dashboard():
             [data-testid="stMainBlockContainer"] {
                 position: relative;
                 z-index: 1;
+            }
+            [data-testid="stAppViewContainer"], [data-testid="stMain"],
+            [data-testid="stMainBlockContainer"] {
+                color-scheme: light !important;
+                --text-color: #171717 !important;
+                --background-color: #d6d9fb !important;
+                --secondary-background-color: #f5f6ff !important;
+            }
+            [data-testid="stMainBlockContainer"] h1,
+            [data-testid="stMainBlockContainer"] h2,
+            [data-testid="stMainBlockContainer"] h3,
+            [data-testid="stMainBlockContainer"] label,
+            [data-testid="stMainBlockContainer"] [data-testid="stWidgetLabel"] {
+                color: #171717 !important;
+                -webkit-text-fill-color: #171717 !important;
+            }
+            [data-testid="stMainBlockContainer"] input,
+            [data-testid="stMainBlockContainer"] textarea,
+            [data-testid="stMainBlockContainer"] [data-baseweb="input"] input,
+            [data-testid="stMainBlockContainer"] [data-baseweb="textarea"] textarea,
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] > div {
+                color: #334155 !important;
+                -webkit-text-fill-color: #334155 !important;
+                background-color: #ffffff !important;
+            }
+            [data-testid="stMainBlockContainer"] input::placeholder,
+            [data-testid="stMainBlockContainer"] textarea::placeholder {
+                color: #64748b !important;
+                -webkit-text-fill-color: #64748b !important;
+                opacity: 1 !important;
             }
         </style>     
                 """,
@@ -80,7 +116,7 @@ def style_base_layout():
                 # color: black !important;
             }
             h3, h4, p{
-                font-family: 'Outit', sans-serif !important;
+                font-family: 'Outfit', sans-serif !important;
             }
             button{
                 border-radius: 1.5rem !important;
