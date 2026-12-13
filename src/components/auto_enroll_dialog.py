@@ -26,14 +26,15 @@ def auto_enroll_dialog(subject_code):
         .select("*")
         .eq("subject_id", subject["subject_id"])
         .eq("student_id", student_id)
+        .execute()
     )
-    if check:
+    if check.data:
         st.info("You're already enrolled!")
         if st.button("Got it!"):
             st.query_params.clear()
             st.rerun()
         return
-    st.markdown(f"Would you like to enroll in **{subject["name"]}**")
+    st.markdown(f"Would you like to enroll in **{subject["name"]}** Course")
     col1, col2 = st.columns(2)
     with col1:
         if st.button("No Thanks!"):
