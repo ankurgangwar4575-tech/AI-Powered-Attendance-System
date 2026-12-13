@@ -75,6 +75,64 @@ def style_base_dashboard():
                 -webkit-text-fill-color: #334155 !important;
                 background-color: #ffffff !important;
             }
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] > div {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 0.75rem !important;
+                box-shadow: none !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] input,
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] [role="combobox"],
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] span {
+                color: #334155 !important;
+                -webkit-text-fill-color: #334155 !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] svg {
+                fill: #5865F2 !important;
+                color: #5865F2 !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] button {
+                background: #ffffff !important;
+                color: #5865F2 !important;
+                border: 0 !important;
+                border-radius: 0 0.75rem 0.75rem 0 !important;
+                box-shadow: none !important;
+                padding: 0 0.75rem !important;
+                transform: none !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-testid="stSelectbox"] button,
+            [data-testid="stMainBlockContainer"] [data-testid="stTextInput"] button,
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] button,
+            [data-testid="stMainBlockContainer"] [data-baseweb="input"] button {
+                border-radius: 0 !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-testid="stTextInput"] [data-baseweb="input"] {
+                overflow: hidden !important;
+                border-radius: 0.75rem !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-testid="stTextInput"] [data-baseweb="input"] button {
+                height: auto !important;
+                min-height: 100% !important;
+                align-self: stretch !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                color: #5865F2 !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                transform: none !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-testid="stTextInput"] button[aria-label*="Show"],
+            [data-testid="stMainBlockContainer"] [data-testid="stTextInput"] button[aria-label*="Hide"] {
+                background: transparent !important;
+                color: #5865F2 !important;
+                box-shadow: none !important;
+            }
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] button:hover,
+            [data-testid="stMainBlockContainer"] [data-baseweb="select"] button:active {
+                background: #f1f3ff !important;
+                transform: none !important;
+            }
             [data-testid="stMainBlockContainer"] input::placeholder,
             [data-testid="stMainBlockContainer"] textarea::placeholder {
                 color: #64748b !important;
@@ -117,7 +175,7 @@ def style_base_layout():
             h3, h4, p{
                 font-family: 'Outfit', sans-serif !important;
             }
-            [data-testid="stButton"] > button{
+            button{
                 border-radius: 1.5rem !important;
                 background:#5865F2 !important;
                 color: white !important;
@@ -126,7 +184,7 @@ def style_base_layout():
                 transition: transform 0.25s ease-in-out !important;
                 
             }
-            [data-testid="stButton"] > button[kind="secondary"]{
+            button[kind="secondary"]{
                 border-radius: 1.5rem !important;
                 background:#EB459E !important;
                 color: white !important;
@@ -135,7 +193,7 @@ def style_base_layout():
                 transition: transform 0.25s ease-in-out !important;
                 
             }
-            [data-testid="stButton"] > button[kind="tertiary"]{
+            button[kind="tertiary"]{
                 border-radius: 1.5rem !important;
                 background:black !important;
                 color: white !important;
@@ -147,7 +205,7 @@ def style_base_layout():
             # button:hover{
             #     transform: scale(1.02)
             # }
-            [data-testid="stButton"] > button:active{
+            button:active{
                 transform: scale(0.95)
             }
         </style>     
