@@ -13,7 +13,8 @@ venv/
 env/
 ENV/
 
-.streamlit/
+.streamlit/*
+!.streamlit/config.toml
 dist/
 
 
