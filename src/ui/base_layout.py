@@ -70,8 +70,7 @@ def style_base_dashboard():
             [data-testid="stMainBlockContainer"] input,
             [data-testid="stMainBlockContainer"] textarea,
             [data-testid="stMainBlockContainer"] [data-baseweb="input"] input,
-            [data-testid="stMainBlockContainer"] [data-baseweb="textarea"] textarea,
-            [data-testid="stMainBlockContainer"] [data-baseweb="select"] > div {
+            [data-testid="stMainBlockContainer"] [data-baseweb="textarea"] textarea {
                 color: #334155 !important;
                 -webkit-text-fill-color: #334155 !important;
                 background-color: #ffffff !important;
@@ -118,7 +117,7 @@ def style_base_layout():
             h3, h4, p{
                 font-family: 'Outfit', sans-serif !important;
             }
-            button{
+            [data-testid="stButton"] > button{
                 border-radius: 1.5rem !important;
                 background:#5865F2 !important;
                 color: white !important;
@@ -127,7 +126,7 @@ def style_base_layout():
                 transition: transform 0.25s ease-in-out !important;
                 
             }
-            button[kind="secondary"]{
+            [data-testid="stButton"] > button[kind="secondary"]{
                 border-radius: 1.5rem !important;
                 background:#EB459E !important;
                 color: white !important;
@@ -136,7 +135,7 @@ def style_base_layout():
                 transition: transform 0.25s ease-in-out !important;
                 
             }
-            button[kind="tertiary"]{
+            [data-testid="stButton"] > button[kind="tertiary"]{
                 border-radius: 1.5rem !important;
                 background:black !important;
                 color: white !important;
@@ -145,10 +144,10 @@ def style_base_layout():
                 transition: transform 0.25s ease-in-out !important;  
             }
             
-            button:hover{
-                transform: scale(1.02)
-            }
-            button:active{
+            # button:hover{
+            #     transform: scale(1.02)
+            # }
+            [data-testid="stButton"] > button:active{
                 transform: scale(0.95)
             }
         </style>     
