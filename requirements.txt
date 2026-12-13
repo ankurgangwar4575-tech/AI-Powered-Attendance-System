@@ -24,5 +24,5 @@ streamlit
 
 # Optional voice recognition. Install separately if needed; resemblyzer pulls
 # webrtcvad, which currently requires a native compiler on this Python setup.
-# librosa
-# resemblyzer
+librosa
+resemblyzer

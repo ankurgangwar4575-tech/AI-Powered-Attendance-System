@@ -242,7 +242,7 @@ def teacher_tab_attendance_records():
 
     if not records:
         st.warning("No Attendance Records!")
-        return 
+        return
     data = []
     for r in records:
         ts = r.get("timestamp")
@@ -254,14 +254,14 @@ def teacher_tab_attendance_records():
                     if ts
                     else "NA"
                 ),
-                "Subject": r["subjects"]["name"],
+                "Subject Name": r["subjects"]["name"],
                 "Subject Code": r["subjects"]["subject_code"],
                 "is_present": bool(r.get("is_present", False)),
             }
         )
     df = pd.DataFrame(data)
     summary = (
-        df.groupby(["ts_group", "Time", "Subject", "Subject Code"])
+        df.groupby(["ts_group", "Time", "Subject Name", "Subject Code"])
         .agg(Present_Count=("is_present", "sum"), Total_Count=("is_present", "count"))
         .reset_index()
     )
@@ -273,7 +273,7 @@ def teacher_tab_attendance_records():
         + "Students"
     )
     display_df = summary.sort_values(by="ts_group", ascending=False)[
-        ["Time", "Subject", "Subject Code", "Attendance Stats"]
+        ["Time", "Subject Name", "Subject Code", "Attendance Stats"]
     ]
 
     st.dataframe(display_df, width="stretch", hide_index=True)

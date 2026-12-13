@@ -71,9 +71,10 @@ def student_dashboard():
                 type="tertiary",
                 width="stretch",
                 icon=":material/delete_forever:",
+                key=f"btn{i+1}",
             ):
                 unenroll_student_to_subject(student_id, sId)
-                st.toast(f"Unenrolled! from {sub["name"]} Successfully!")
+                st.toast(f"Unenrolled from {sub["name"]} Successfully!")
                 st.rerun()
 
         with cols[i % 2]:

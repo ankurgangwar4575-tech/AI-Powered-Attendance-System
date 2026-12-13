@@ -24,12 +24,15 @@ def enroll_dialog():
                     .select("*")
                     .eq("subject_id", subject["subject_id"])
                     .eq("student_id", student_id)
+                    .execute()
                 )
-                if check:
+                if check.data:
                     st.warning("You are already enrolled in this program")
                 else:
                     enroll_student_to_subject(student_id, subject["subject_id"])
-                    st.success("Successfully Enrolled!")
+                    st.success(
+                        f"Enrolled Successfully in **{subject["name"]}**! Course"
+                    )
                     import time
 
                     time.sleep(1)
