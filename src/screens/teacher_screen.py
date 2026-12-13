@@ -54,6 +54,7 @@ def teacher_dashboard():
         ):
             st.session_state["is_logged_in"] = False
             del st.session_state.teacher_data
+            st.toast("Signed Out Successfully!")
             st.rerun()
     st.space()
 
@@ -159,7 +160,7 @@ def teacher_tab_take_attendance():
             "Clear All Photos",
             width="stretch",
             type="tertiary",
-            icone=":material/delete:",
+            icon=":material/delete:",
             disabled=not has_photos,
         ):
             st.session_state.attendance_images = []
@@ -240,7 +241,8 @@ def teacher_tab_attendance_records():
     records = get_attendance_for_teacher(teacher_id)
 
     if not records:
-        return
+        st.warning("No Attendance Records!")
+        return 
     data = []
     for r in records:
         ts = r.get("timestamp")
@@ -311,7 +313,7 @@ def teacher_tab_manage_subjects():
                 footer_callback=share_btn,
             )
     else:
-        st.info("NO SUBJECT FOUND! CREATE ONE")
+        st.info("No Subject! Create One")
 
 
 def login_teacher(username, pwd):
@@ -356,7 +358,7 @@ def teacher_screen_sign_in():
             width="stretch",
         ):
             if login_teacher(teacher_username, teacher_password):
-                st.toast("Welcome back!", icon="👋")
+                st.toast(f"Welcome back! {teacher_username}", icon="👋")
                 import time
 
                 time.sleep(1)

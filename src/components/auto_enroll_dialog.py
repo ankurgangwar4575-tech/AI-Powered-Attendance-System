@@ -6,10 +6,10 @@ import time
 
 @st.dialog("Quick Enrollment")
 def auto_enroll_dialog(subject_code):
-    student_id = st.session_state.student_data["student_data"]
+    student_id = st.session_state.student_data["student_id"]
 
     res = (
-        supabase.table("subject")
+        supabase.table("subjects")
         .select("subject_id,name")
         .eq("subject_code", subject_code)
         .execute()
@@ -27,7 +27,7 @@ def auto_enroll_dialog(subject_code):
         .eq("subject_id", subject["subject_id"])
         .eq("student_id", student_id)
     )
-    if check.data:
+    if check:
         st.info("You're already enrolled!")
         if st.button("Got it!"):
             st.query_params.clear()

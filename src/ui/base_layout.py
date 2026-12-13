@@ -90,7 +90,7 @@ def style_base_layout():
             }
             
             button:hover{
-                transform: scale(1.05)
+                transform: scale(1.02)
             }
             button:active{
                 transform: scale(0.95)

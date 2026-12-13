@@ -34,5 +34,7 @@ def enroll_dialog():
 
                     time.sleep(1)
                     st.rerun()
+            else:
+                st.warning("Invalid Subject Code")
         else:
             st.warning("Subject Code Required!")
