@@ -1,16 +1,16 @@
-# Snap Class
+# 🎓 Snap Class
 
 Snap Class is an AI-assisted attendance web app built with Streamlit. Teachers can organize classes by subject and review attendance captured from classroom photos or recorded audio. Students can create a profile, enroll in a subject, and view their attendance history.
 
-## Problem statement
+## 🎯 Problem statement
 
 Taking attendance manually takes class time, makes it easy to miss or misrecord students, and leaves records scattered across paper or spreadsheets. Snap Class provides a single place to manage subjects, identify enrolled students from submitted classroom media, and keep attendance records in a database.
 
-## How Snap Class helps
+## 💡 How Snap Class helps
 
 Teachers create subjects and share a subject code or QR link. Students enroll with the code. During a class, the teacher submits classroom photos for face matching or a recording for voice matching; the app prepares a present/absent review that the teacher can confirm and save. Saved records appear in the teacher’s attendance history and the student’s attendance summary.
 
-## Features
+## ✨ Features
 
 - Teacher registration and password-based sign-in. Passwords are hashed with bcrypt before storage.
 - Student profile creation with a face embedding captured from the camera; optional voice enrollment.
@@ -23,7 +23,7 @@ Teachers create subjects and share a subject code or QR link. Students enroll wi
 - Supabase-backed storage for profiles, subjects, enrollments, and attendance logs.
 - Light indigo theme shared across local and deployed Streamlit environments.
 
-## Tech stack
+## 🧰 Tech stack
 
 | Area | Technology |
 | --- | --- |
@@ -35,7 +35,7 @@ Teachers create subjects and share a subject code or QR link. Students enroll wi
 | Image and data handling | Pillow, NumPy, pandas |
 | QR codes | segno |
 
-## Project structure
+## 🗂️ Project structure
 
 ```text
 .
@@ -50,14 +50,14 @@ Teachers create subjects and share a subject code or QR link. Students enroll wi
     └── ui/                        # Shared theme and layout styling
 ```
 
-## Requirements
+## 📋 Requirements
 
 - Python 3.11 is recommended for compatibility with the computer-vision and audio dependencies.
 - A Supabase project with the tables and columns expected by `src/db/db.py` and the attendance/enrollment screens.
 - A working webcam for camera capture; classroom photos can also be uploaded.
 - Voice processing may require native build tools on Windows because `resemblyzer` depends on `webrtcvad`. Install Microsoft C++ Build Tools if pip fails while building that dependency.
 
-## Setup
+## 🚀 Setup
 
 1. Clone the repository and enter its directory.
 
@@ -104,7 +104,7 @@ Teachers create subjects and share a subject code or QR link. Students enroll wi
    streamlit run app.py
    ```
 
-## Supabase configuration
+## 🛠️ Supabase configuration
 
 The application expects the following tables and relationships. Configure appropriate primary keys, foreign keys, and policies for your deployment:
 
@@ -116,7 +116,7 @@ The application expects the following tables and relationships. Configure approp
 
 `src/db/config.py` uses the Supabase service secret, so the database operations run with elevated server privileges. Do not expose that key in client code, logs, or a public repository. For a public deployment, add server-side access controls and use Supabase Auth or another secure authentication system before handling real user data.
 
-## Attendance workflow
+## 🔄 Attendance workflow
 
 1. A teacher registers or signs in and creates a subject.
 2. The teacher shares the subject code or QR enrollment link.
@@ -126,7 +126,7 @@ The application expects the following tables and relationships. Configure approp
 6. The teacher confirms the review to save attendance records.
 7. Teachers see class summaries in **Attendance Records**; students see totals and attended sessions on their dashboard.
 
-## Notes and limitations
+## ⚠️ Notes and limitations
 
 - Face and voice matching depend on enrollment quality and configured similarity thresholds; they can produce false matches or missed matches. Review results before saving attendance.
 - Voice enrollment and bulk audio recognition require the optional voice pipeline dependencies to install and run successfully.
@@ -134,7 +134,7 @@ The application expects the following tables and relationships. Configure approp
 - The app currently uses Streamlit session state for login state. A full browser refresh may require the user to sign in again.
 - No automated test suite is currently included.
 
-## Deployment
+## ☁️ Deployment
 
 Deploy the repository to a Python environment that supports the dependencies, configure `SUPABASE_URL` and `SUPABASE_SECRET_KEY` as deployment secrets, and run:
 
