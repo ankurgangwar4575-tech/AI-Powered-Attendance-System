@@ -1,3 +1,5 @@
+streamlit
+
 # Utilities
 numpy
 pandas
@@ -19,8 +21,6 @@ segno
 # Image Preprocessing
 pillow
 
-# UI Design
-streamlit
 
 # Optional voice recognition. Install separately if needed; resemblyzer pulls
 # webrtcvad, which currently requires a native compiler on this Python setup.

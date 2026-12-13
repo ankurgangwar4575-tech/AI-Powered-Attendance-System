@@ -5,7 +5,7 @@ import io
 
 @st.dialog("Share Class Link")
 def share_subject_dialog(name, code):
-    app_domain = "http://localhost:8501"
+    app_domain = "my-snap-class.streamlit.app"
     join_url = f"{app_domain}/?join-code={code}"
     st.header("Scan to Join")
     qr = segno.make(join_url)
