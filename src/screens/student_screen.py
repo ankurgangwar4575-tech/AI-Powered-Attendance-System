@@ -32,8 +32,8 @@ def student_dashboard():
             key="loginbackbtn",
             shortcut="Control+Backspace",
         ):
-            st.session_state["is_logged_in"] = False
-            del st.session_state.student_data
+            for key in ("student_data", "user_role", "is_logged_in"):
+                st.session_state.pop(key, None)
             st.toast("Signed Out Successfully!")
             st.rerun()
     st.space()

@@ -53,7 +53,8 @@ def teacher_dashboard():
             shortcut="Control+Backspace",
         ):
             st.session_state["is_logged_in"] = False
-            del st.session_state.teacher_data
+            for key in ("teacher_data", "user_role", "is_logged_in"):
+                st.session_state.pop(key, None)
             st.toast("Signed Out Successfully!")
             st.rerun()
     st.space()
